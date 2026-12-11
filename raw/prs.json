@@ -1,0 +1,122 @@
+[
+  {
+    "number": 41,
+    "title": "feat(SHOP-101): 結帳頁重構為單頁流程",
+    "state": "merged",
+    "createdAt": "2026-09-21T20:01:19.290Z",
+    "closedAt": "2026-09-24T22:01:19.290Z",
+    "url": "https://github.com/your-org/greencart-app/pull/41",
+    "repository": {
+      "name": "greencart-app",
+      "nameWithOwner": "your-org/greencart-app"
+    }
+  },
+  {
+    "number": 42,
+    "title": "feat(SHOP-103): 商品列表圖片改用延遲載入",
+    "state": "merged",
+    "createdAt": "2026-09-20T20:01:19.290Z",
+    "closedAt": "2026-09-23T22:01:19.290Z",
+    "url": "https://github.com/your-org/greencart-app/pull/42",
+    "repository": {
+      "name": "greencart-app",
+      "nameWithOwner": "your-org/greencart-app"
+    }
+  },
+  {
+    "number": 43,
+    "title": "feat(SHOP-104): 新增「稍後再買」清單",
+    "state": "merged",
+    "createdAt": "2026-10-05T20:01:19.290Z",
+    "closedAt": "2026-10-08T22:01:19.290Z",
+    "url": "https://github.com/your-org/greencart-app/pull/43",
+    "repository": {
+      "name": "greencart-app",
+      "nameWithOwner": "your-org/greencart-app"
+    }
+  },
+  {
+    "number": 44,
+    "title": "feat(SHOP-105): 搜尋結果排序依相關性加權",
+    "state": "merged",
+    "createdAt": "2026-10-05T20:01:19.290Z",
+    "closedAt": "2026-10-08T22:01:19.290Z",
+    "url": "https://github.com/your-org/greencart-app/pull/44",
+    "repository": {
+      "name": "greencart-app",
+      "nameWithOwner": "your-org/greencart-app"
+    }
+  },
+  {
+    "number": 45,
+    "title": "feat(SHOP-107): 優惠券輸入框支援貼上自動去空白",
+    "state": "merged",
+    "createdAt": "2026-10-18T20:01:19.290Z",
+    "closedAt": "2026-10-21T22:01:19.290Z",
+    "url": "https://github.com/your-org/greencart-app/pull/45",
+    "repository": {
+      "name": "greencart-app",
+      "nameWithOwner": "your-org/greencart-app"
+    }
+  },
+  {
+    "number": 46,
+    "title": "feat(SHOP-108): 會員中心改用新的卡片元件",
+    "state": "merged",
+    "createdAt": "2026-10-19T20:01:19.290Z",
+    "closedAt": "2026-10-22T22:01:19.290Z",
+    "url": "https://github.com/your-org/greencart-app/pull/46",
+    "repository": {
+      "name": "greencart-app",
+      "nameWithOwner": "your-org/greencart-app"
+    }
+  },
+  {
+    "number": 47,
+    "title": "feat(SHOP-110): 結帳金流串接第三方支付",
+    "state": "merged",
+    "createdAt": "2026-11-02T20:01:19.290Z",
+    "closedAt": "2026-11-05T22:01:19.290Z",
+    "url": "https://github.com/your-org/greencart-app/pull/47",
+    "repository": {
+      "name": "greencart-app",
+      "nameWithOwner": "your-org/greencart-app"
+    }
+  },
+  {
+    "number": 48,
+    "title": "feat(SHOP-111): 下單後導向訂單詳情而非首頁",
+    "state": "merged",
+    "createdAt": "2026-11-02T20:01:19.290Z",
+    "closedAt": "2026-11-05T22:01:19.290Z",
+    "url": "https://github.com/your-org/greencart-app/pull/48",
+    "repository": {
+      "name": "greencart-app",
+      "nameWithOwner": "your-org/greencart-app"
+    }
+  },
+  {
+    "number": 49,
+    "title": "feat(SHOP-112): 搜尋自動完成的 API 節流",
+    "state": "merged",
+    "createdAt": "2026-11-01T20:01:19.290Z",
+    "closedAt": "2026-11-04T22:01:19.290Z",
+    "url": "https://github.com/your-org/greencart-app/pull/49",
+    "repository": {
+      "name": "greencart-app",
+      "nameWithOwner": "your-org/greencart-app"
+    }
+  },
+  {
+    "number": 50,
+    "title": "feat(SHOP-113): 訂單追蹤頁顯示物流狀態時間軸",
+    "state": "merged",
+    "createdAt": "2026-11-16T20:01:19.290Z",
+    "closedAt": "2026-11-19T22:01:19.290Z",
+    "url": "https://github.com/your-org/greencart-app/pull/50",
+    "repository": {
+      "name": "greencart-app",
+      "nameWithOwner": "your-org/greencart-app"
+    }
+  }
+]

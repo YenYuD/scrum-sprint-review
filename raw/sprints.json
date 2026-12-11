@@ -1,0 +1,62 @@
+[
+  {
+    "id": 100,
+    "slug": "S1",
+    "name": "GreenCart Sprint 1",
+    "state": "closed",
+    "startDate": "2026-09-18T06:01:19.290Z",
+    "endDate": "2026-10-02T06:01:19.290Z",
+    "completeDate": "2026-10-01T06:01:19.290Z",
+    "goal": "結帳流程改版 > 購物車優化 > 搜尋相關性"
+  },
+  {
+    "id": 101,
+    "slug": "S2",
+    "name": "GreenCart Sprint 2",
+    "state": "closed",
+    "startDate": "2026-10-02T06:01:19.290Z",
+    "endDate": "2026-10-16T06:01:19.290Z",
+    "completeDate": "2026-10-15T06:01:19.290Z",
+    "goal": "會員中心重構 > 優惠券系統 > 效能"
+  },
+  {
+    "id": 102,
+    "slug": "S3",
+    "name": "GreenCart Sprint 3",
+    "state": "closed",
+    "startDate": "2026-10-16T06:01:19.290Z",
+    "endDate": "2026-10-30T06:01:19.290Z",
+    "completeDate": "2026-10-29T06:01:19.290Z",
+    "goal": "行動版結帳 > 金流串接 > 客訴熱點修正"
+  },
+  {
+    "id": 103,
+    "slug": "S4",
+    "name": "GreenCart Sprint 4",
+    "state": "closed",
+    "startDate": "2026-10-30T06:01:19.290Z",
+    "endDate": "2026-11-13T06:01:19.290Z",
+    "completeDate": "2026-11-12T06:01:19.290Z",
+    "goal": "搜尋自動完成 > 商品比較 > A/B 測試框架"
+  },
+  {
+    "id": 104,
+    "slug": "S5",
+    "name": "GreenCart Sprint 5",
+    "state": "closed",
+    "startDate": "2026-11-13T06:01:19.290Z",
+    "endDate": "2026-11-27T06:01:19.290Z",
+    "completeDate": "2026-11-26T06:01:19.290Z",
+    "goal": "推薦系統 v2 > 庫存即時同步 > 無障礙"
+  },
+  {
+    "id": 105,
+    "slug": "S6",
+    "name": "GreenCart Sprint 6",
+    "state": "active",
+    "startDate": "2026-11-27T06:01:19.290Z",
+    "endDate": "2026-12-11T06:01:19.290Z",
+    "completeDate": null,
+    "goal": "訂單追蹤 > 退貨流程 > 年度大促備戰"
+  }
+]

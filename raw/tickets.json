@@ -1,0 +1,380 @@
+[
+  {
+    "key": "SHOP-101",
+    "summary": "結帳頁重構為單頁流程",
+    "type": "Feature",
+    "subtask": false,
+    "status": "Testing",
+    "assignee": "Sam Chen",
+    "points": 8,
+    "parent": null,
+    "url": "https://example.atlassian.net/browse/SHOP-101",
+    "sprints": [
+      {
+        "id": 100,
+        "name": "GreenCart Sprint 1",
+        "state": "closed",
+        "startDate": "2026-09-18T06:01:19.290Z",
+        "endDate": "2026-10-02T06:01:19.290Z",
+        "completeDate": "2026-10-01T06:01:19.290Z"
+      }
+    ]
+  },
+  {
+    "key": "SHOP-102",
+    "summary": "購物車金額計算在優惠疊加時出錯",
+    "type": "Bug",
+    "subtask": false,
+    "status": "Testing",
+    "assignee": "Jordan Lee",
+    "points": 3,
+    "parent": null,
+    "url": "https://example.atlassian.net/browse/SHOP-102",
+    "sprints": [
+      {
+        "id": 100,
+        "name": "GreenCart Sprint 1",
+        "state": "closed",
+        "startDate": "2026-09-18T06:01:19.290Z",
+        "endDate": "2026-10-02T06:01:19.290Z",
+        "completeDate": "2026-10-01T06:01:19.290Z"
+      }
+    ]
+  },
+  {
+    "key": "SHOP-103",
+    "summary": "商品列表圖片改用延遲載入",
+    "type": "Optimization",
+    "subtask": false,
+    "status": "Wait For Release",
+    "assignee": "Jordan Lee",
+    "points": 2,
+    "parent": null,
+    "url": "https://example.atlassian.net/browse/SHOP-103",
+    "sprints": [
+      {
+        "id": 100,
+        "name": "GreenCart Sprint 1",
+        "state": "closed",
+        "startDate": "2026-09-18T06:01:19.290Z",
+        "endDate": "2026-10-02T06:01:19.290Z",
+        "completeDate": "2026-10-01T06:01:19.290Z"
+      }
+    ]
+  },
+  {
+    "key": "SHOP-104",
+    "summary": "新增「稍後再買」清單",
+    "type": "Feature",
+    "subtask": false,
+    "status": "Testing",
+    "assignee": "Sam Chen",
+    "points": 5,
+    "parent": null,
+    "url": "https://example.atlassian.net/browse/SHOP-104",
+    "sprints": [
+      {
+        "id": 101,
+        "name": "GreenCart Sprint 2",
+        "state": "closed",
+        "startDate": "2026-10-02T06:01:19.290Z",
+        "endDate": "2026-10-16T06:01:19.290Z",
+        "completeDate": "2026-10-15T06:01:19.290Z"
+      }
+    ]
+  },
+  {
+    "key": "SHOP-105",
+    "summary": "搜尋結果排序依相關性加權",
+    "type": "Feature",
+    "subtask": false,
+    "status": "Testing",
+    "assignee": "Sam Chen",
+    "points": 5,
+    "parent": null,
+    "url": "https://example.atlassian.net/browse/SHOP-105",
+    "sprints": [
+      {
+        "id": 101,
+        "name": "GreenCart Sprint 2",
+        "state": "closed",
+        "startDate": "2026-10-02T06:01:19.290Z",
+        "endDate": "2026-10-16T06:01:19.290Z",
+        "completeDate": "2026-10-15T06:01:19.290Z"
+      }
+    ]
+  },
+  {
+    "key": "SHOP-106",
+    "summary": "修正 iOS 鍵盤遮住結帳按鈕",
+    "type": "Bug",
+    "subtask": false,
+    "status": "Testing",
+    "assignee": "Jordan Lee",
+    "points": 2,
+    "parent": null,
+    "url": "https://example.atlassian.net/browse/SHOP-106",
+    "sprints": [
+      {
+        "id": 101,
+        "name": "GreenCart Sprint 2",
+        "state": "closed",
+        "startDate": "2026-10-02T06:01:19.290Z",
+        "endDate": "2026-10-16T06:01:19.290Z",
+        "completeDate": "2026-10-15T06:01:19.290Z"
+      }
+    ]
+  },
+  {
+    "key": "SHOP-107",
+    "summary": "優惠券輸入框支援貼上自動去空白",
+    "type": "Task",
+    "subtask": false,
+    "status": "Wait For Release",
+    "assignee": "Jordan Lee",
+    "points": 1,
+    "parent": null,
+    "url": "https://example.atlassian.net/browse/SHOP-107",
+    "sprints": [
+      {
+        "id": 102,
+        "name": "GreenCart Sprint 3",
+        "state": "closed",
+        "startDate": "2026-10-16T06:01:19.290Z",
+        "endDate": "2026-10-30T06:01:19.290Z",
+        "completeDate": "2026-10-29T06:01:19.290Z"
+      }
+    ]
+  },
+  {
+    "key": "SHOP-108",
+    "summary": "會員中心改用新的卡片元件",
+    "type": "Feature",
+    "subtask": false,
+    "status": "Testing",
+    "assignee": "Sam Chen",
+    "points": 8,
+    "parent": null,
+    "url": "https://example.atlassian.net/browse/SHOP-108",
+    "sprints": [
+      {
+        "id": 102,
+        "name": "GreenCart Sprint 3",
+        "state": "closed",
+        "startDate": "2026-10-16T06:01:19.290Z",
+        "endDate": "2026-10-30T06:01:19.290Z",
+        "completeDate": "2026-10-29T06:01:19.290Z"
+      }
+    ]
+  },
+  {
+    "key": "SHOP-109",
+    "summary": "商品比較頁 RWD 在平板破版",
+    "type": "Bug",
+    "subtask": false,
+    "status": "Testing",
+    "assignee": "Jordan Lee",
+    "points": 3,
+    "parent": null,
+    "url": "https://example.atlassian.net/browse/SHOP-109",
+    "sprints": [
+      {
+        "id": 102,
+        "name": "GreenCart Sprint 3",
+        "state": "closed",
+        "startDate": "2026-10-16T06:01:19.290Z",
+        "endDate": "2026-10-30T06:01:19.290Z",
+        "completeDate": "2026-10-29T06:01:19.290Z"
+      }
+    ]
+  },
+  {
+    "key": "SHOP-110",
+    "summary": "結帳金流串接第三方支付",
+    "type": "Feature",
+    "subtask": false,
+    "status": "Testing",
+    "assignee": "Sam Chen",
+    "points": 13,
+    "parent": null,
+    "url": "https://example.atlassian.net/browse/SHOP-110",
+    "sprints": [
+      {
+        "id": 103,
+        "name": "GreenCart Sprint 4",
+        "state": "closed",
+        "startDate": "2026-10-30T06:01:19.290Z",
+        "endDate": "2026-11-13T06:01:19.290Z",
+        "completeDate": "2026-11-12T06:01:19.290Z"
+      }
+    ]
+  },
+  {
+    "key": "SHOP-111",
+    "summary": "下單後導向訂單詳情而非首頁",
+    "type": "Task",
+    "subtask": false,
+    "status": "Testing",
+    "assignee": "Sam Chen",
+    "points": 2,
+    "parent": null,
+    "url": "https://example.atlassian.net/browse/SHOP-111",
+    "sprints": [
+      {
+        "id": 103,
+        "name": "GreenCart Sprint 4",
+        "state": "closed",
+        "startDate": "2026-10-30T06:01:19.290Z",
+        "endDate": "2026-11-13T06:01:19.290Z",
+        "completeDate": "2026-11-12T06:01:19.290Z"
+      }
+    ]
+  },
+  {
+    "key": "SHOP-112",
+    "summary": "搜尋自動完成的 API 節流",
+    "type": "Optimization",
+    "subtask": false,
+    "status": "Wait For Release",
+    "assignee": "Jordan Lee",
+    "points": 3,
+    "parent": null,
+    "url": "https://example.atlassian.net/browse/SHOP-112",
+    "sprints": [
+      {
+        "id": 103,
+        "name": "GreenCart Sprint 4",
+        "state": "closed",
+        "startDate": "2026-10-30T06:01:19.290Z",
+        "endDate": "2026-11-13T06:01:19.290Z",
+        "completeDate": "2026-11-12T06:01:19.290Z"
+      }
+    ]
+  },
+  {
+    "key": "SHOP-113",
+    "summary": "訂單追蹤頁顯示物流狀態時間軸",
+    "type": "Feature",
+    "subtask": false,
+    "status": "Testing",
+    "assignee": "Sam Chen",
+    "points": 8,
+    "parent": null,
+    "url": "https://example.atlassian.net/browse/SHOP-113",
+    "sprints": [
+      {
+        "id": 104,
+        "name": "GreenCart Sprint 5",
+        "state": "closed",
+        "startDate": "2026-11-13T06:01:19.290Z",
+        "endDate": "2026-11-27T06:01:19.290Z",
+        "completeDate": "2026-11-26T06:01:19.290Z"
+      }
+    ]
+  },
+  {
+    "key": "SHOP-114",
+    "summary": "退貨申請表單欄位驗證",
+    "type": "Feature",
+    "subtask": false,
+    "status": "Testing",
+    "assignee": "Jordan Lee",
+    "points": 5,
+    "parent": null,
+    "url": "https://example.atlassian.net/browse/SHOP-114",
+    "sprints": [
+      {
+        "id": 104,
+        "name": "GreenCart Sprint 5",
+        "state": "closed",
+        "startDate": "2026-11-13T06:01:19.290Z",
+        "endDate": "2026-11-27T06:01:19.290Z",
+        "completeDate": "2026-11-26T06:01:19.290Z"
+      }
+    ]
+  },
+  {
+    "key": "SHOP-115",
+    "summary": "商品卡片在列表與推薦區樣式不一致",
+    "type": "Bug",
+    "subtask": false,
+    "status": "In Progress",
+    "assignee": "Mia Wong",
+    "points": 2,
+    "parent": null,
+    "url": "https://example.atlassian.net/browse/SHOP-115",
+    "sprints": [
+      {
+        "id": 104,
+        "name": "GreenCart Sprint 5",
+        "state": "closed",
+        "startDate": "2026-11-13T06:01:19.290Z",
+        "endDate": "2026-11-27T06:01:19.290Z",
+        "completeDate": "2026-11-26T06:01:19.290Z"
+      }
+    ]
+  },
+  {
+    "key": "SHOP-116",
+    "summary": "大促倒數計時元件",
+    "type": "Feature",
+    "subtask": false,
+    "status": "In Progress",
+    "assignee": "Jordan Lee",
+    "points": 5,
+    "parent": null,
+    "url": "https://example.atlassian.net/browse/SHOP-116",
+    "sprints": [
+      {
+        "id": 105,
+        "name": "GreenCart Sprint 6",
+        "state": "active",
+        "startDate": "2026-11-27T06:01:19.290Z",
+        "endDate": "2026-12-11T06:01:19.290Z",
+        "completeDate": null
+      }
+    ]
+  },
+  {
+    "key": "SHOP-117",
+    "summary": "庫存即時同步的 WebSocket 重連",
+    "type": "Optimization",
+    "subtask": false,
+    "status": "Testing",
+    "assignee": "Jordan Lee",
+    "points": 5,
+    "parent": null,
+    "url": "https://example.atlassian.net/browse/SHOP-117",
+    "sprints": [
+      {
+        "id": 105,
+        "name": "GreenCart Sprint 6",
+        "state": "active",
+        "startDate": "2026-11-27T06:01:19.290Z",
+        "endDate": "2026-12-11T06:01:19.290Z",
+        "completeDate": null
+      }
+    ]
+  },
+  {
+    "key": "SHOP-118",
+    "summary": "退貨流程串接客服工單",
+    "type": "Feature",
+    "subtask": false,
+    "status": "In Progress",
+    "assignee": "Jordan Lee",
+    "points": 8,
+    "parent": null,
+    "url": "https://example.atlassian.net/browse/SHOP-118",
+    "sprints": [
+      {
+        "id": 105,
+        "name": "GreenCart Sprint 6",
+        "state": "active",
+        "startDate": "2026-11-27T06:01:19.290Z",
+        "endDate": "2026-12-11T06:01:19.290Z",
+        "completeDate": null
+      }
+    ]
+  }
+]

@@ -1,0 +1,12 @@
+{
+  "name": "scrum-sprint-review",
+  "version": "1.0.0",
+  "description": "A static dashboard that quantifies an engineer's per-sprint output from Jira changelog + GitHub PRs.",
+  "license": "MIT",
+  "private": false,
+  "scripts": {
+    "gen": "node scripts/gen-fake-data.js",
+    "build": "node scripts/build-data.js",
+    "demo": "node scripts/gen-fake-data.js && node scripts/build-data.js"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "me": "Jordan Lee",
+  "jira": {
+    "site": "example.atlassian.net",
+    "cloudId": "00000000-0000-0000-0000-000000000000",
+    "project": "SHOP",
+    "boardId": 1,
+    "storyPointsField": "customfield_10031",
+    "sprintField": "customfield_10020"
+  },
+  "github": {
+    "author": "your-github-handle",
+    "repos": ["your-org/greencart-app"]
+  },
+  "trackingSince": "2024-01-01"
+}

@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scrum Sprint Review (Demo)</title>
+<style>
+  :root {
+    color-scheme: light;
+    --page: #f9f9f7; --surface: #fcfcfb;
+    --ink: #0b0b0b; --ink-2: #52514e; --muted: #898781;
+    --grid: #e1e0d9; --baseline: #c3c2b7; --border: rgba(11,11,11,.10);
+    --s1: #2a78d6; --s2: #eb6834; --s3: #1baf7a; --s4: #eda100; --s5: #e87ba4;
+    --good: #006300;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      color-scheme: dark;
+      --page: #0d0d0d; --surface: #1a1a19;
+      --ink: #ffffff; --ink-2: #c3c2b7; --muted: #898781;
+      --grid: #2c2c2a; --baseline: #383835; --border: rgba(255,255,255,.10);
+      --s1: #3987e5; --s2: #d95926; --s3: #199e70; --s4: #c98500; --s5: #d55181;
+      --good: #0ca30c;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--page); color: var(--ink);
+    font: 15px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  header {
+    padding: 20px 28px 0; display: flex; align-items: baseline; gap: 16px; flex-wrap: wrap;
+  }
+  header h1 { font-size: 20px; margin: 0; }
+  header .gen { color: var(--muted); font-size: 12.5px; }
+  nav { padding: 12px 28px; display: flex; gap: 8px; }
+  nav button {
+    border: 1px solid var(--border); background: var(--surface); color: var(--ink-2);
+    padding: 6px 14px; border-radius: 999px; font-size: 14px; cursor: pointer;
+  }
+  nav button.on { background: var(--ink); color: var(--page); border-color: var(--ink); }
+  main { padding: 8px 28px 48px; max-width: 1080px; }
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-bottom: 20px; }
+  .card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px;
+  }
+  .card .v { font-size: 28px; font-weight: 650; }
+  .card .k { color: var(--ink-2); font-size: 13px; }
+  .panel { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 18px 20px; margin-bottom: 16px; overflow-x: auto; }
+  .panel h2 { font-size: 15px; margin: 0 0 10px; }
+  .legend { display: flex; gap: 14px; flex-wrap: wrap; font-size: 12.5px; color: var(--ink-2); margin-top: 8px; }
+  .legend span::before { content: ""; display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 5px; background: var(--c); }
+  svg text { fill: var(--muted); font-size: 11px; font-family: inherit; }
+  svg .val { fill: var(--ink-2); font-size: 11.5px; font-variant-numeric: tabular-nums; }
+  .tabsel { display: flex; gap: 8px; margin-bottom: 14px; }
+  .tabsel button {
+    border: 1px solid var(--border); background: none; color: var(--ink-2);
+    padding: 4px 12px; border-radius: 7px; cursor: pointer; font-size: 14px;
+  }
+  .tabsel button.on { border-color: var(--s1); color: var(--ink); font-weight: 600; }
+  .goal { color: var(--ink-2); font-size: 13.5px; margin: -4px 0 14px; }
+  table { border-collapse: collapse; width: 100%; font-size: 14px; }
+  th { text-align: left; color: var(--muted); font-weight: 500; font-size: 12.5px; border-bottom: 1px solid var(--grid); padding: 6px 10px 6px 0; }
+  td { border-bottom: 1px solid var(--grid); padding: 8px 10px 8px 0; vertical-align: top; }
+  tr:last-child td { border-bottom: none; }
+  a { color: var(--s1); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .badge {
+    display: inline-block; font-size: 11.5px; padding: 1px 8px; border-radius: 999px;
+    border: 1px solid var(--border); color: var(--ink-2); white-space: nowrap;
+  }
+  .badge.done { color: var(--good); border-color: currentColor; }
+  .badge.wip { color: var(--s2); border-color: currentColor; }
+  .md :is(h1,h2,h3) { font-size: 15px; margin: 14px 0 6px; }
+  .md ul { margin: 6px 0; padding-left: 22px; }
+  .md li { margin: 4px 0; }
+  .md p { margin: 6px 0; }
+  .bullet-block { position: relative; }
+  .copy {
+    position: absolute; top: 10px; right: 10px; font-size: 12px;
+    border: 1px solid var(--border); background: var(--surface); color: var(--ink-2);
+    border-radius: 7px; padding: 3px 10px; cursor: pointer;
+  }
+  .empty { color: var(--muted); font-size: 13.5px; }
+  #tip {
+    position: fixed; pointer-events: none; display: none; z-index: 10;
+    background: var(--surface); border: 1px solid var(--border); border-radius: 8px;
+    padding: 6px 10px; font-size: 12.5px; color: var(--ink); box-shadow: 0 4px 14px rgba(0,0,0,.12);
+  }
+</style>
+</head>
+<body>
+<header><h1>Scrum Sprint 產出回顧</h1><span class="gen" id="gen"></span></header>
+<nav>
+  <button data-view="trend" class="on">趨勢</button>
+  <button data-view="detail">Sprint 詳情</button>
+  <button data-view="bullets">履歷素材庫</button>
+</nav>
+<main id="main"></main>
+<div id="tip"></div>
+<script src="data/data.js"></script>
+<script>
+const D = window.SPRINT_DATA;
+const TYPE_SLOTS = ['--s1','--s2','--s3','--s4','--s5'];
+const allTypes = [...new Set(D.sprints.flatMap(s => Object.keys(s.metrics.byType)))];
+const typeColor = t => `var(${TYPE_SLOTS[Math.min(allTypes.indexOf(t), TYPE_SLOTS.length - 1)]})`;
+const esc = s => s.replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fmtD = iso => iso ? new Date(iso).toLocaleDateString('zh-TW', {month:'numeric', day:'numeric'}) : '';
+document.getElementById('gen').textContent =
+  `資料更新於 ${new Date(D.generatedAt).toLocaleString('zh-TW')}`;
+
+// 極簡 markdown：#標題、- 清單、**粗體**
+function md(src) {
+  if (!src) return '';
+  const lines = src.split('\n'); let out = '', inUl = false;
+  for (const ln of lines) {
+    const h = ln.match(/^(#{1,3})\s+(.*)/), li = ln.match(/^[-*]\s+(.*)/);
+    if (li) { if (!inUl) { out += '<ul>'; inUl = true; } out += `<li>${inline(li[1])}</li>`; continue; }
+    if (inUl) { out += '</ul>'; inUl = false; }
+    if (h) out += `<h${h[1].length + 1}>${inline(h[2])}</h${h[1].length + 1}>`;
+    else if (ln.trim()) out += `<p>${inline(ln)}</p>`;
+  }
+  if (inUl) out += '</ul>';
+  return out;
+  function inline(s) { return esc(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>'); }
+}
+
+// ---- 圖表（inline SVG 直條圖，thin marks、4px 圓角、2px 間隔） ----
+const tip = document.getElementById('tip');
+function showTip(e, html) {
+  tip.innerHTML = html; tip.style.display = 'block';
+  tip.style.left = Math.min(e.clientX + 12, innerWidth - 180) + 'px';
+  tip.style.top = (e.clientY + 12) + 'px';
+}
+addEventListener('mousemove', e => {
+  const g = e.target.closest('[data-tip]');
+  if (g) showTip(e, g.dataset.tip); else tip.style.display = 'none';
+});
+
+function barChart(items, color, tipFn) {
+  // items: [{label, value}]，單一量值 → 單色，不需圖例
+  const W = Math.max(320, items.length * 110), H = 190, PAD = 26, BW = 34;
+  const max = Math.max(1, ...items.map(i => i.value));
+  const y = v => H - PAD - v / max * (H - PAD * 2.2);
+  let s = `<svg viewBox="0 0 ${W} ${H}" width="100%" height="${H}" role="img">`;
+  for (let g = 0; g <= 3; g++) {
+    const gy = y(max / 3 * g);
+    s += `<line x1="0" y1="${gy}" x2="${W}" y2="${gy}" stroke="var(--grid)" stroke-width="1"/>`;
+  }
+  items.forEach((it, i) => {
+    const x = PAD + i * ((W - PAD * 2) / items.length) + 20;
+    const h = Math.max(2, H - PAD - y(it.value));
+    s += `<g data-tip="${esc(tipFn(it))}">
+      <rect x="${x}" y="${y(it.value)}" width="${BW}" height="${h}" rx="4" fill="${color}"/>
+      <rect x="${x}" y="${H - PAD - 2}" width="${BW}" height="2" fill="${color}"/>
+      <text class="val" x="${x + BW / 2}" y="${y(it.value) - 6}" text-anchor="middle">${it.value}</text>
+      <text x="${x + BW / 2}" y="${H - PAD + 16}" text-anchor="middle">${esc(it.label)}</text>
+    </g>`;
+  });
+  s += `<line x1="0" y1="${H - PAD}" x2="${W}" y2="${H - PAD}" stroke="var(--baseline)" stroke-width="1"/></svg>`;
+  return s;
+}
+
+function stackChart(sprints) {
+  // 票型分布：堆疊直條，2px surface 間隔，固定色序 + 圖例
+  const W = Math.max(320, sprints.length * 110), H = 200, PAD = 26, BW = 34;
+  const totals = sprints.map(s => Object.values(s.metrics.byType).reduce((a, b) => a + b, 0));
+  const max = Math.max(1, ...totals);
+  const unit = (H - PAD * 2.2) / max;
+  let s = `<svg viewBox="0 0 ${W} ${H}" width="100%" height="${H}" role="img">`;
+  sprints.forEach((sp, i) => {
+    const x = PAD + i * ((W - PAD * 2) / sprints.length) + 20;
+    let yTop = H - PAD;
+    for (const t of allTypes) {
+      const n = sp.metrics.byType[t] || 0;
+      if (!n) continue;
+      const h = n * unit;
+      yTop -= h;
+      s += `<rect data-tip="${esc(sp.slug + '｜' + t + '：' + n + ' 票')}"
+        x="${x}" y="${yTop + 1}" width="${BW}" height="${Math.max(1, h - 2)}" rx="4" fill="${typeColor(t)}"/>`;
+    }
+    s += `<text x="${x + BW / 2}" y="${H - PAD + 16}" text-anchor="middle">${esc(sp.slug)}</text>`;
+  });
+  s += `<line x1="0" y1="${H - PAD}" x2="${W}" y2="${H - PAD}" stroke="var(--baseline)" stroke-width="1"/></svg>`;
+  const legend = `<div class="legend">${allTypes.map(t =>
+    `<span style="--c:${typeColor(t)}">${esc(t)}</span>`).join('')}</div>`;
+  return s + legend;
+}
+
+// ---- 三個視圖 ----
+function viewTrend() {
+  const latest = D.sprints[D.sprints.length - 1];
+  const m = latest.metrics;
+  const cards = `
+    <div class="cards">
+      <div class="card"><div class="v">${m.completedTickets}</div><div class="k">${latest.slug} 完成票數${latest.state === 'active' ? '（進行中）' : ''}</div></div>
+      <div class="card"><div class="v">${m.storyPoints}</div><div class="k">${latest.slug} Story Points</div></div>
+      <div class="card"><div class="v">${m.prMerged}</div><div class="k">${latest.slug} PR merged</div></div>
+      <div class="card"><div class="v">${m.carryOver}</div><div class="k">進行中票數</div></div>
+    </div>`;
+  const items = k => D.sprints.map(s => ({ label: s.slug, value: s.metrics[k], sp: s }));
+  return cards
+    + `<div class="panel"><h2>完成票數</h2>${barChart(items('completedTickets'), 'var(--s1)', i => `${i.sp.slug}：完成 ${i.value} 票`)}</div>`
+    + `<div class="panel"><h2>Story Points（有點數的完成票加總）</h2>${barChart(items('storyPoints'), 'var(--s2)', i => `${i.sp.slug}：${i.value} pt`)}</div>`
+    + `<div class="panel"><h2>PR merged</h2>${barChart(D.sprints.map(s => ({ label: s.slug, value: s.metrics.prMerged, sp: s })), 'var(--s3)', i => `${i.sp.slug}：merged ${i.value}／共 ${i.sp.metrics.prTotal} 個 PR`)}</div>`
+    + `<div class="panel"><h2>完成票型分布</h2>${stackChart(D.sprints)}</div>`;
+}
+
+const SRC_LABEL = { handoff: '轉交', 'self-close': '自行結案', 'pr-merge': 'PR merge' };
+let curSprint = D.sprints[D.sprints.length - 1].slug;
+
+function viewDetail() {
+  const sp = D.sprints.find(s => s.slug === curSprint);
+  const tabs = `<div class="tabsel">${D.sprints.map(s =>
+    `<button data-sprint="${s.slug}" class="${s.slug === curSprint ? 'on' : ''}">${s.slug}</button>`).join('')}</div>`;
+  const head = `<h2 style="font-size:17px;margin:0 0 4px">${esc(sp.name)} <span class="badge">${fmtD(sp.startDate)} – ${fmtD(sp.endDate)}${sp.state === 'active' ? '・進行中' : ''}</span></h2>`
+    + (sp.goal ? `<div class="goal">${esc(sp.goal)}</div>` : '');
+  const summary = sp.summary
+    ? `<div class="panel md">${md(sp.summary)}</div>`
+    : `<div class="panel empty">尚無本 sprint 摘要（下次 sync 時由 agent 產生）</div>`;
+  const tk = sp.tickets.map(t => `<tr>
+      <td><a href="${t.url}" target="_blank">${t.key}</a></td>
+      <td>${esc(t.summary)}${t.prs.length ? '<br>' + t.prs.map(p =>
+        `<a href="${p.url}" target="_blank" style="font-size:12.5px">PR #${p.number}（${p.state}）</a>`).join('　') : ''}</td>
+      <td>${esc(t.type)}</td>
+      <td>${t.points ?? '–'}</td>
+      <td>${t.completedAt
+          ? `<span class="badge done">✓ ${fmtD(t.completedAt)}・${SRC_LABEL[t.completionSource] || ''}${t.handedTo ? '→' + esc(t.handedTo) : ''}</span>`
+          : t.inProgress ? '<span class="badge wip">進行中</span>' : '<span class="badge">經手</span>'}
+        ${t.rework ? `<span class="badge wip">重工×${t.rework}</span>` : ''}<br>
+        <span style="font-size:12px;color:var(--muted)">現況：${esc(t.status)}</span></td>
+    </tr>`).join('');
+  return tabs + head + summary
+    + `<div class="panel"><h2>票（${sp.tickets.length}）</h2><table>
+        <tr><th>票號</th><th>標題／PR</th><th>類型</th><th>pt</th><th>狀態</th></tr>${tk}</table></div>`;
+}
+
+function viewBullets() {
+  return D.sprints.slice().reverse().map(sp => {
+    const body = sp.bullets
+      ? `<div class="md" id="b-${sp.slug}">${md(sp.bullets)}</div>
+         <button class="copy" data-copy="${sp.slug}">複製</button>`
+      : `<div class="empty">尚無素材（下次 sync 時由 agent 產生，或直接編輯 bullets/${sp.slug}.md）</div>`;
+    return `<div class="panel bullet-block"><h2>${esc(sp.name)}</h2>${body}</div>`;
+  }).join('');
+}
+
+const views = { trend: viewTrend, detail: viewDetail, bullets: viewBullets };
+let cur = 'trend';
+function render() {
+  document.getElementById('main').innerHTML = views[cur]();
+  document.querySelectorAll('nav button').forEach(b =>
+    b.classList.toggle('on', b.dataset.view === cur));
+}
+document.querySelector('nav').addEventListener('click', e => {
+  if (e.target.dataset.view) { cur = e.target.dataset.view; render(); }
+});
+document.getElementById('main').addEventListener('click', e => {
+  if (e.target.dataset.sprint) { curSprint = e.target.dataset.sprint; render(); }
+  if (e.target.dataset.copy) {
+    const sp = D.sprints.find(s => s.slug === e.target.dataset.copy);
+    navigator.clipboard.writeText(sp.bullets).then(() => {
+      e.target.textContent = '已複製 ✓';
+      setTimeout(() => { e.target.textContent = '複製'; }, 1500);
+    });
+  }
+});
+render();
+</script>
+</body>
+</html>
